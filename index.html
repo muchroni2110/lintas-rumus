@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lintas Rumus: Belajar Matematika Kelas X</title>
+<meta name="claude:search" content="Aplikasi belajar Matematika SMA/SMK kelas X dengan delapan bab: eksponen dan logaritma, barisan dan deret, vektor, trigonometri, sistem persamaan linear, fungsi kuadrat, statistika, dan peluang. Setiap bab punya ringkasan konsep dan rumus, alat peraga animasi yang bisa digeser, contoh soal dengan langkah penyelesaian bertahap, serta latihan dengan petunjuk dan pembahasan. Tampilannya cerah dan berani seperti permainan papan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guru yang riang dan sabar; berani seperti kotak permainan, tenang saat menjelaskan.
+   IDEA: buku kerja permainan papan: setiap bab adalah petak berwarna, rumus adalah kartu, soal dibuka langkah demi langkah.
+   PICTURE: alat peraga hidup per bab (grafik, vektor, segitiga, dadu) yang bisa digeser dan diputar.
+   COLOUR and TYPE: meja biru royal, panel putih bergaris tebal, 8 warna bab; Luckiest Guy untuk judul, Nunito untuk isi.
+   LAYOUT: beranda = papan 8 bab; halaman bab = pita warna + tab Konsep / Alat peraga / Contoh / Latihan. */
+:root{color-scheme:light dark;--bg:light-dark(#1f4fc9,#0b1636);--panel:light-dark(#ffffff,#18223f);--tile:light-dark(#f4f6fc,#222d52);--ink:light-dark(#141a2e,#eef2ff);--soft:light-dark(#525c7a,#a9b3d6);--line:light-dark(#141a2e,#060a18);--grid:light-dark(#e3e7f2,#2a3560);--sun:#ffc93c;--ok:#16a34a;--bad:#dc2626;--bc:#e63946}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(circle at 15% 0%,rgba(255,255,255,.15),transparent 50%);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Luckiest Guy",Nunito,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,30px) max(4vw,12px) 60px}
+.hide{display:none!important}
+.btn{min-height:48px;padding:10px 20px;border:3px solid var(--line);border-radius:14px;background:var(--sun);color:#141a2e;font-weight:900;font-size:16px;box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.btn.ghost{background:var(--panel);color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.pan{background:var(--panel);border:4px solid var(--line);border-radius:22px;box-shadow:0 9px 0 var(--line)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.86em;line-height:1.15;margin:0 2px}.fr i{font-style:normal;padding:0 3px}.fr i+i{border-top:2px solid currentColor}
+sup,sub{line-height:0}
+.m{display:inline-block;background:color-mix(in srgb,var(--bc) 12%,var(--tile));border-radius:8px;padding:1px 8px;font-weight:800;white-space:normal}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.logo h1{font-size:clamp(30px,5vw,46px);text-shadow:0 4px 0 #0a1a5c}.logo h1 span{color:var(--sun)}
+.logo small{display:block;font-weight:800;color:#dfe7ff;font-size:15px}
+.crumb{display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{color:#fff;font-weight:800;text-decoration:none;border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<header class="wrap top" style="padding-bottom:0;margin-bottom:0">
+  <a class="logo" href="#"><div><h1>Lintas <span>Rumus</span></h1><small>Belajar Matematika SMA/SMK Kelas X</small></div></a>
+  <nav class="crumb" id="crumb"></nav>
+</header>
+
+<style>
+.home{display:grid;gap:26px}
+.hero{padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(30px,4.6vw,48px)}
+.hero p{font-size:17px;margin:12px 0 0;max-width:56ch}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.how div{border:3px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--tile);font-weight:700;font-size:15px;line-height:1.35}
+.how b{display:block;font:400 18px "Luckiest Guy",sans-serif}
+.mini{aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:10px;max-width:330px;justify-self:center;width:100%}
+.mini i{border:3px solid var(--line);border-radius:10px;display:grid;place-items:center;font:400 clamp(16px,3vw,24px) "Luckiest Guy";color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);font-style:normal;animation:pop .5s both}
+.mini i.c{grid-area:2/2;background:var(--sun);color:#141a2e;text-shadow:none;font-size:clamp(26px,5vw,42px);text-align:center;line-height:1}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.grid8{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.bc{display:flex;flex-direction:column;text-align:start;padding:0;overflow:hidden;border:4px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 7px 0 var(--line);text-decoration:none;color:inherit;transition:transform .15s}
+.bc:hover{transform:translateY(-4px)}
+.bc .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;border-bottom:4px solid var(--line);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.bc .hd b{font:400 34px "Luckiest Guy"}.bc .hd span{font:400 26px "Luckiest Guy";opacity:.95}
+.bc .bd{padding:12px 16px 16px;display:grid;gap:6px;flex:1}
+.bc h3{font-size:22px}.bc p{margin:0;color:var(--soft);font-size:14px;font-weight:700;line-height:1.45}
+.prog{height:9px;border-radius:5px;background:var(--grid);overflow:hidden;margin-top:auto}.prog i{display:block;height:100%;background:var(--sun)}
+.bc small{font-weight:800;color:var(--soft)}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.bh{padding:clamp(18px,3vw,30px);color:#fff;background:var(--bc);border:4px solid var(--line);border-radius:22px;box-shadow:0 9px 0 var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.bh .no{font:400 clamp(54px,9vw,90px) "Luckiest Guy";line-height:.9;background:rgba(255,255,255,.18);border:3px solid var(--line);border-radius:18px;padding:12px 18px 4px;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.bh h2{font-size:clamp(28px,4.4vw,44px)}.bh p{margin:8px 0 0;font-weight:700;max-width:70ch}
+@media(max-width:560px){.bh{grid-template-columns:minmax(0,1fr)}.bh .no{justify-self:start}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.tabs a{min-height:46px;display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;border:3px solid var(--line);background:var(--panel);font-weight:900;text-decoration:none;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.tabs a[aria-current=page]{background:var(--sun);color:#141a2e}
+.sec{padding:clamp(16px,2.6vw,28px)}
+.sec>h3{font-size:clamp(24px,3vw,30px);margin-bottom:6px}.sec>.lead{margin:0 0 18px;color:var(--soft);font-weight:700}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.kc{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--tile);animation:rise .45s both}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.kc h4{margin:0 0 6px;font:400 21px "Luckiest Guy";color:var(--bc)}
+.kc p{margin:0 0 10px}
+.fm{display:grid;gap:8px}
+.fm div{background:var(--panel);border:2px solid var(--line);border-left:8px solid var(--bc);border-radius:10px;padding:8px 12px;font-weight:800;font-size:17px;overflow-x:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+</style>
+
+<style>
+.viz{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+@media(max-width:860px){.viz{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(300px,48vw,440px);background:var(--panel);border:3px solid var(--line);border-radius:16px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;font-family:Nunito,sans-serif}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--soft);stroke-width:2}.tk{fill:var(--soft);font-size:13px;font-weight:700}.tb2{fill:var(--ink);font-weight:900}
+.lb{fill:var(--ink);font-size:14px;font-weight:900;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.lb.rd{fill:#e63946}.lb.bl{fill:#1d6fd8}.lb.pu{fill:#7b2cbf}.lb.sun{fill:#b7860b}
+.crv{fill:none;stroke-width:4;stroke-linecap:round}.dot{stroke:var(--panel);stroke-width:2}
+.gd{stroke:var(--soft);stroke-width:2;stroke-dasharray:5 5}.tg{stroke:#e0a800;stroke-width:3;stroke-dasharray:10 6}.ink2{stroke:var(--ink);stroke-width:2.5}
+.hd{cursor:grab}
+.ctl{display:grid;gap:12px;background:var(--tile);border:3px solid var(--line);border-radius:16px;padding:14px}
+.sl{display:grid;gap:4px;font-weight:800;font-size:15px}.sl b{color:var(--bc);font-size:17px}
+.sl input{width:100%;accent-color:var(--bc);min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;border:2.5px solid var(--line);border-radius:12px;background:var(--panel);font-weight:900}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.vb{min-height:46px;border:3px solid var(--line);border-radius:12px;font-weight:900;background:var(--sun);color:#141a2e;box-shadow:0 4px 0 var(--line)}
+.vb.ghost{background:var(--panel);color:var(--ink)}
+.read{margin-top:16px;display:grid;gap:8px;font-size:16px}
+.read p{margin:0;color:var(--soft);font-weight:700}
+.rf{background:var(--tile);border:2px solid var(--line);border-left:8px solid var(--bc);border-radius:10px;padding:8px 12px;font-weight:700;overflow-x:auto}
+.tag{display:inline-block;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:900;vertical-align:middle}
+.vnote{margin:12px 0 0;font-size:14px;color:var(--soft);font-weight:700}
+.vt{border-collapse:collapse;font-weight:700;font-size:15px}.vt th,.vt td{border:2px solid var(--grid);padding:5px 10px;text-align:right;white-space:nowrap}.vt th{text-align:left;background:var(--tile)}
+.vt td.on{background:var(--sun);color:#141a2e}
+.vt.st td{text-align:left;white-space:normal}.vt.st{width:100%}
+.tb{display:grid;grid-template-columns:70px minmax(0,1fr) 60px;gap:10px;align-items:center;font-weight:800;opacity:.55}.tb.on{opacity:1}
+.tb i{height:14px;border-radius:7px;background:var(--bc);border:2px solid var(--line);display:block;transition:width .2s}.tb b{text-align:right}
+.coef{display:grid;gap:8px}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:900;border-left:6px solid var(--c);padding-left:8px}
+.stp{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.stp button{width:32px;height:36px;border:0;background:transparent;font-weight:900;font-size:18px}.stp b{min-width:24px;text-align:center}
+.sg{border:2px solid var(--line);border-radius:8px;background:var(--panel);min-width:34px;height:36px;font-weight:900}
+.addrow{display:flex;gap:6px}.addrow input{flex:1;min-height:44px;border:2.5px solid var(--line);border-radius:12px;padding:0 10px;font:700 16px Nunito;background:var(--panel);color:var(--ink)}.addrow .vb{padding:0 12px}
+.dchips{display:flex;flex-wrap:wrap;gap:5px}.dchips button{border:2px solid var(--line);border-radius:8px;background:var(--panel);font-weight:800;min-height:34px;min-width:40px}
+.dchips button:hover{background:var(--bad);color:#fff;text-decoration:line-through}
+.dice2{display:flex;align-items:center;gap:10px}.dice2>b{font:400 30px "Luckiest Guy";margin-left:auto}
+.dz{width:52px;height:52px;background:#fff;border:3px solid #141a2e;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;gap:3px;box-shadow:0 4px 0 #141a2e}
+.dz i{border-radius:50%;background:#141a2e;visibility:hidden}.dz i.on{visibility:visible}
+.ssg{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;font-size:12px;font-weight:800;text-align:center}
+.ssg span{border:1.5px solid var(--grid);border-radius:5px;padding:3px 0;background:var(--panel)}.ssg span.on{background:#e0457b;color:#fff;border-color:var(--line)}
+</style>
+
+<style>
+.ex{border:3px solid var(--line);border-radius:18px;background:var(--tile);margin-bottom:16px;overflow:hidden}
+.ex>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:900;font-size:17px;min-height:56px}
+.ex>summary::-webkit-details-marker{display:none}
+.ex>summary b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--bc);color:#fff;display:grid;place-items:center;font:400 18px "Luckiest Guy";border:2.5px solid var(--line)}
+.ex>summary::after{content:"+";margin-left:auto;font:400 26px "Luckiest Guy"}.ex[open]>summary::after{content:"−"}
+.exb{padding:0 16px 16px;display:grid;gap:12px}
+.qbox{background:var(--panel);border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:17px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600;animation:stepin .5s cubic-bezier(.2,.9,.3,1.3) both}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--sun);border:2.5px solid var(--line);display:grid;place-items:center;font:400 16px "Luckiest Guy";color:#141a2e}
+.steps li.now{border-color:var(--bc);box-shadow:0 0 0 3px color-mix(in srgb,var(--bc) 35%,transparent)}
+@keyframes stepin{from{transform:translateX(-24px) scale(.96);opacity:0}}
+.ans{display:inline-flex;gap:10px;align-items:center;background:var(--ok);color:#fff;border:2.5px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:900;animation:pop .5s both;justify-self:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pg{font-weight:800;color:var(--soft)}
+</style>
+
+<style>
+.lat{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+@media(max-width:860px){.lat{grid-template-columns:minmax(0,1fr)}}
+.card{border:4px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;animation:flip .45s ease both}
+@keyframes flip{from{transform:perspective(900px) rotateY(70deg);opacity:0}}
+.ch{padding:12px 16px;background:var(--bc);color:#fff;border-bottom:4px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.ch h4{margin:0;font:400 20px "Luckiest Guy"}
+.cb{padding:16px;display:grid;gap:12px}
+.q{font-size:18px;font-weight:700;margin:0;line-height:1.6}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.op{display:flex;align-items:center;gap:12px;text-align:start;min-height:54px;padding:8px 12px;border:3px solid var(--line);border-radius:14px;background:var(--tile);font-weight:800;font-size:17px}
+.op b{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:400 16px "Luckiest Guy"}
+.op.ok{background:var(--ok);color:#fff}.op.no{background:var(--bad);color:#fff;animation:shake .4s}.op:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{background:color-mix(in srgb,var(--sun) 30%,var(--panel));border:2.5px dashed var(--line);border-radius:12px;padding:10px 14px;font-weight:700;animation:rise .35s both}
+.verdict{font:400 24px "Luckiest Guy"}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border:3px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-weight:800;background:var(--tile)}.stat b{display:block;font:400 30px "Luckiest Guy"}
+</style>
+
+<script src="js/core.js"></script>
+<script src="js/content.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
